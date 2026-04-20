@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador de Letras</title>
+<link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,/9j/4AAQSkZJRgABAQIAHAAcAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAgACADASIAAhEBAxEB/8QAGgAAAgIDAAAAAAAAAAAAAAAABQYDBAACCP/EACkQAAICAQIFBAEFAAAAAAAAAAECAwQRAAYFEiExgRNBQmGRUVKx0eH/xAAZAQABBQAAAAAAAAAAAAAAAAABAgMEBQb/xAAkEQABAwQCAgIDAAAAAAAAAAABAgQRAAMFIRIxUWFBcbHB8P/aAAwDAQACEQMRAD8A5YrwyWJkihQvIxwFHvpop7SBQG5YIY/GMZx5Os2bVIqW7cYQznMcZfsOmf61I123zH1ON0I2/aicwHnGq6/euKWUWzEf3g1scXjGlluhy9QVlfQkAAe5UmSfxUN3aZVC1KfnYfCQYz50sSxvFI0cilXU4II6g6dYLnFFUvE9PiUQ7iFsP+P80N3lXBFW6IzG8q8rqe4IGRn79vGi3v3AvhcMzQzGLaKbqdM0FHGJB6IJiQdjvwatbHsoYLFViOYN6gH6gjB/gfnRFKFtQwjHDYlz0Va5PT7J0h1p5K0ySwOUkU5BGmmnu1PTAuV25x8oj0Pg6Q5b3AsrtiZqThcwzU3Q2eqKSiYO9g+xv9Vfh4axuxtYqQoynmFioxTt7Mv3oZvi0rPXqqcsmXb6z21td3YDGVpQEMfnIR08DStNK80rSSsXdjkse5Oi2b3CsXLmo6prM5ZohspoyPLmRJiND46En3v7Nf/Z">
+<style>
+        /* Estilizando a barra de rolagem da letra */
+pre::-webkit-scrollbar {
+    width: 8px;               /* Largura da barra */
+}
+
+pre::-webkit-scrollbar-track {
+    background: #1a1a1a;      /* Cor do fundo da trilha */
+    border-radius: 10px;
+}
+
+pre::-webkit-scrollbar-thumb {
+    background: #ff4444;      /* Cor da barra (vermelho) */
+    border-radius: 10px;
+    box-shadow: 0 0 5px #ff0000; /* Brilho vermelho na barra */
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+    background: #ff0000;      /* Cor quando passa o mouse */
+}
+
+/* Garante que o campo da letra tenha um tamanho fixo e role */
+pre {
+    max-height: 400px;        /* Altura máxima da caixa */
+    overflow-y: auto;         /* Ativa a rolagem vertical */
+    padding: 20px;            /* Espaço para a letra não grudar na borda */
+    background: #000;         /* Fundo preto */
+    border: 1px solid #333;   /* Borda cinza escura */
+    border-radius: 8px;       /* Cantos arredondados */
+    text-align: left;         /* Letra alinhada à esquerda */
+    white-space: pre-wrap;    /* Quebra linha automaticamente */
+    
+    /* Configurações da Fonte */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+    font-size: 16px;          /* Tamanho da letra */
+    line-height: 1.6;         /* Espaçamento entre linhas */
+    color: #f0f0f0;           /* Cor do texto (branco acinzentado) */
+}
+   
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f, #1a0000);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            margin-top: 30px;
+            color: #ff2e2e;
+            text-shadow: 0 0 10px #ff2e2e;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255,0,0,0.3);
+            width: 80%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #ff0000, #ff4d4d);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #ff2e2e;
+        }
+
+        img {
+            margin-top: 20px;
+            width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px red;
+        }
+
+        pre {
+            text-align: left;
+            white-space: pre-wrap;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔥 Buscador de Letras 🔥</h1>
+    <div class="container">
+       <form action="/" method="GET">  <input type="text" name="musica" placeholder="Nome da música" required>
+    <input type="text" name="artista" placeholder="Artista" required>
+    <br>
+    <button type="submit">Buscar</button>
+</form>
+</form>
+
+    {% if letra == "ERRO_NOT_FOUND" %}
+        <div style="background-color: #ff4444; color: white; padding: 15px; border-radius: 8px; margin-top: 20px; font-weight: bold; text-align: center;">
+            ⚠️ Música ou artista não encontrados. Tente novamente!
+        </div>
+    {% endif %}
+
+    {% if capa %}
+        <img src="{{ capa }}" alt="Capa do Álbum" style="width: 200px; margin-top: 20px; border-radius: 10px; box-shadow: 0 0 15px red;">
+    {% endif %}
+
+    {% if letra and letra != "ERRO_NOT_FOUND" %}
+        <h3>Letra:</h3>
+        <pre>{{ letra }}</pre>
+    {% endif %}
+    </div>
+
+</body>
+</html>
