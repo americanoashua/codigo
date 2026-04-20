@@ -1,9 +1,12 @@
+import os  # Adiciona esta linha no topo
 from flask import Flask, render_template, request
 import lyricsgenius
 
 app = Flask(__name__)
 
-genius = lyricsgenius.Genius("jB9s25IJlwZctAci-r7zSINgxPn-SpNPT4A0o5F9gel8z875bGQwl9zksz9kkk64")
+# Em vez de escreveres a chave aqui, o código vai buscá-la ao Render
+token = os.getenv("GENIUS_TOKEN")
+genius = lyricsgenius.Genius(token)
 
 @app.route("/", methods=["GET", "POST"])
 def home():
