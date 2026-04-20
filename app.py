@@ -40,4 +40,4 @@ def home():
 
     return render_template("buscador.html", letra=letra, capa=capa)
 
-app.run(debug=True)
+app.run()
